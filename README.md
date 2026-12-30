@@ -6,6 +6,7 @@ Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni 
 
 - `hidratacion-y-cerebro.html`: hidratación y rendimiento mental.
 - `comes-al-reves.html`: ebook interactivo de alimentación para deportistas. Tres capítulos, 60 recetas y prompts para crear apps.
+- `app.html`: prototipo interactivo de la app móvil. Recetas, registro del día y perfil.
 
 ## Estructura
 
@@ -21,6 +22,7 @@ Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni 
 | `ebook/recetas.js` | Las 60 recetas y la tabla de ingredientes |
 | `ebook/dibujos.js` | Ilustraciones SVG |
 | `ebook/make.py` | Une todo en `comes-al-reves.html` |
+| `app/page.html`, `app/make.py` | Código de la app. Reutiliza recetas, dibujos y tipografías de `ebook/` |
 | `tests/` | Pruebas de interacción y capturas con Playwright |
 
 ## Editar
@@ -31,6 +33,9 @@ node tests/test.js
 
 python3 ebook/make.py
 node tests/ebook.test.js
+
+python3 app/make.py
+node tests/app.test.js
 ```
 
 ## Créditos y licencias
