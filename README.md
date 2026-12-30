@@ -5,7 +5,7 @@ Página interactiva en español sobre cómo la hidratación diaria se relaciona 
 Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni conexión a internet.
 
 - `hidratacion-y-cerebro.html`: hidratación y rendimiento mental.
-- `comes-al-reves.html`: ebook interactivo de alimentación. Capítulo 1, "Desayuna como rey".
+- `comes-al-reves.html`: ebook interactivo de alimentación para deportistas. Tres capítulos, 60 recetas y prompts para crear apps.
 
 ## Estructura
 
@@ -17,7 +17,10 @@ Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni 
 | `src/make.py` | Une todo en la página final |
 | `src/prep.py` | Regenera la malla y las tipografías |
 | `comes-al-reves.html` | Ebook final. Se genera, no se edita a mano |
-| `ebook/` | Código fuente del ebook, tipografías y `make.py` |
+| `ebook/page.html` | Estructura, estilos y lógica del ebook |
+| `ebook/recetas.js` | Las 60 recetas y la tabla de ingredientes |
+| `ebook/dibujos.js` | Ilustraciones SVG |
+| `ebook/make.py` | Une todo en `comes-al-reves.html` |
 | `tests/` | Pruebas de interacción y capturas con Playwright |
 
 ## Editar
@@ -35,5 +38,7 @@ node tests/ebook.test.js
 - Tipografías Newsreader, Hanken Grotesk, Caprasimo y Figtree: SIL Open Font License 1.1, en `licenses/`.
 - Corteza cerebral: plantilla fsaverage5 de FreeSurfer, obtenida de nilearn 0.14.1, que indica su licencia como "unknown". Confirma los términos de FreeSurfer antes de un uso comercial.
 - Cerebelo, tronco encefálico y estructuras profundas: representación simplificada propia.
+
+- Calorías y proteína de las recetas: aproximadas, calculadas por ingrediente en `ebook/recetas.js`.
 
 Contenido educativo. No sustituye el consejo de un profesional de la salud.
