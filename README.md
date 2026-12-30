@@ -6,7 +6,8 @@ Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni 
 
 - `hidratacion-y-cerebro.html`: hidratación y rendimiento mental.
 - `comes-al-reves.html`: ebook interactivo de alimentación para deportistas. Tres capítulos, 60 recetas y prompts para crear apps.
-- `app.html`: prototipo interactivo de la app móvil. Recetas, registro del día y perfil.
+- `app.html`: MVP de la app móvil en un solo archivo. Plan personal, recetas, semana, compras y registro.
+- `web/`: la misma app lista para publicar e instalar en el celular. Súbela tal cual a un hosting con HTTPS.
 
 ## Estructura
 
@@ -22,7 +23,9 @@ Abre cualquiera de estos archivos en el navegador. No necesitan instalación ni 
 | `ebook/recetas.js` | Las 60 recetas y la tabla de ingredientes |
 | `ebook/dibujos.js` | Ilustraciones SVG |
 | `ebook/make.py` | Une todo en `comes-al-reves.html` |
-| `app/page.html`, `app/make.py` | Código de la app. Reutiliza recetas, dibujos y tipografías de `ebook/` |
+| `app/page.html` | Código de la app. Reutiliza recetas, dibujos y tipografías de `ebook/` |
+| `app/make.py` | Genera `app.html` y `web/` |
+| `app/icono.svg`, `app/iconos.js` | Ícono provisional. Cambia el SVG y ejecuta `node app/iconos.js` |
 | `tests/` | Pruebas de interacción y capturas con Playwright |
 
 ## Editar
@@ -37,6 +40,13 @@ node tests/ebook.test.js
 python3 app/make.py
 node tests/app.test.js
 ```
+
+## La app
+
+- Sin cuentas ni servidor: los datos viven en el equipo de cada persona. Perfil tiene respaldo y restauración.
+- Meta diaria: fórmula Mifflin-St Jeor por la actividad fuera del entreno. El entreno se suma al registrarlo.
+- Para mostrar el botón "Escribir" en Perfil, pon tu número en `WHATSAPP` dentro de `app/page.html`.
+- El nombre provisional está en `app/make.py` y en el `<title>` de `app/page.html`.
 
 ## Créditos y licencias
 

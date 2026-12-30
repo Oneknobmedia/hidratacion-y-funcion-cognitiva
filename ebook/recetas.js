@@ -28,6 +28,9 @@ const ING={
  salsa:['taza de tomate triturado','tazas de tomate triturado',77,4],caldo:['taza de caldo de verduras','tazas de caldo de verduras',12,.5],limon:['limón','limones',17,.6]
 };
 
+/* Alérgenos de una receta. La salsa de soya trae soya y trigo aunque figure como condimento. */
+const alergenosDe=(claves,extras)=>[...new Set([...claves.map(k=>ING[k][4]).filter(Boolean),...(/soya/i.test(extras)?['gluten','soya']:[]),...(/mostaza/i.test(extras)?['mostaza']:[])])];
+
 const RECETAS=[
 /* ═════ Capítulo 1: Desayuna como rey ═════ */
 [
