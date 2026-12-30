@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Comes al revés?</title>
+<meta name="claude:search" content="Ebook interactivo en español sobre el orden de las comidas. Capítulo 1: Desayuna como rey, con el porqué, una lista de alimentos por grupo y cuatro desayunos simples con receta, porciones ajustables y pasos para marcar. Portada tipo anuncio con un huevo gigante que gira al bajar. Azul, verde y blanco. También: recetario de desayunos, guía de alimentación.">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--blue:#1149dc;--blue2:#0b36a8;--deep:#0a2262;--green:#0b7a44;--green2:#075a32;--mint:#d9f5e4;--sky:#e3ecff;--yolk:#ffc20e;--ink:#0b1d4d;--mut:#465785;
+ --d:min(168vw,84svh);--disp:Caprasimo,"Cooper Black",Georgia,serif;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(42px,6.6vw,92px)}
+h3{font-size:clamp(25px,2.5vw,34px);line-height:1.08}
+p{text-wrap:pretty}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{display:block;overflow:visible}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px;border-radius:8px}
+.pg{position:relative;padding:clamp(72px,9vw,130px) max(5vw,20px) clamp(96px,10vw,140px)}
+.in{max-width:1240px;margin-inline:auto;position:relative}
+.num{position:absolute;right:max(5vw,20px);bottom:34px;font-size:15px;font-weight:600;opacity:.75}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:29px;background:var(--yolk);color:#1c1400;font-weight:700;font-size:19px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-3px);background:#ffd046}
+.btn svg{width:20px;height:20px;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c{font-size:.68em;vertical-align:.45em;line-height:0;font-weight:700;text-decoration:none;padding:6px 1px;color:var(--blue)}
+.c::before{content:"["}.c::after{content:"]"}
+
+/* 1 portada */
+#portada{position:relative;z-index:2;height:100svh;min-height:600px;max-height:1100px;background:var(--blue);color:#fff;padding:clamp(26px,5svh,56px) max(4vw,16px) 0;text-align:center}
+#portada h1{font-size:min(21.6vw,27svh,250px);line-height:.88;position:relative;z-index:4;letter-spacing:-.02em}
+#portada h1 span{display:block}
+#portada h1 .flip{display:inline-block;transform:rotate(180deg);transform-origin:50% 54%}
+.pitch{position:relative;z-index:4}
+.pitch p{font-size:clamp(19px,1.75vw,25px);line-height:1.3;font-weight:500;max-width:19em;margin:18px auto 20px}
+.spill{position:absolute;left:0;right:0;bottom:-1px;height:calc(var(--d)*.67);z-index:1;pointer-events:none}
+.spill svg{width:100%;height:100%}
+.egg{position:absolute;left:50%;bottom:calc(var(--d)*-.44);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);z-index:3;pointer-events:none}
+.egg svg{position:absolute;inset:0;width:100%;height:100%}
+.nudge{animation:nud 4.5s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes nud{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(9deg)}74%{transform:rotate(-4deg)}82%{transform:rotate(2deg)}}
+.btn .dn{animation:dn 1.5s ease-in-out infinite}
+@keyframes dn{50%{transform:translateY(5px)}}
+@media(min-width:900px){
+ :root{--d:min(74vw,92svh)}
+ #portada h1{font-size:min(15.2vw,24svh,250px)}
+ .spill{height:calc(var(--d)*.52)}
+ .pitch{position:absolute;inset:auto max(5vw,20px) 25svh;display:flex;justify-content:space-between;align-items:end;text-align:left}
+ .pitch p{margin:0;max-width:10.4em}
+}
+
+/* 2 introducción: solo letras */
+#intro{padding-top:calc(var(--d)*.44 + clamp(50px,8vw,110px));padding-bottom:0;background:#fff;color:var(--blue)}
+.clock{display:grid;gap:clamp(22px,3.4vw,46px)}
+.clock p{font-family:var(--disp);line-height:.95;letter-spacing:-.015em;display:grid;gap:.12em}
+.clock small{font:600 clamp(17px,1.5vw,21px)/1.3 var(--sans);letter-spacing:0;color:var(--mut)}
+.clock p:nth-child(1){font-size:clamp(25px,2.9vw,40px)}
+.clock p:nth-child(2){font-size:clamp(37px,5vw,70px)}
+.clock p:nth-child(3){font-size:clamp(50px,8.2vw,118px)}
+.clock p:nth-child(4){font-size:clamp(66px,14.6vw,214px);line-height:.86}
+.turn{margin-top:clamp(70px,11vw,170px);display:grid;gap:clamp(26px,3.4vw,44px);max-width:1020px}
+.turn p{font-family:var(--disp);font-size:clamp(33px,5vw,68px);line-height:1.04;letter-spacing:-.01em}
+.turn .g{color:var(--green)}
+.go{margin-top:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
+.go span{font-size:17px;color:var(--mut);max-width:22em}
+.hang{margin-top:clamp(80px,11vw,160px);font-family:var(--disp);font-size:clamp(40px,8.4vw,122px);line-height:.92;letter-spacing:-.015em;color:var(--green);margin-bottom:-.13em}
+.w{transition:opacity .35s}.js .w:not(.on){opacity:.16}
+
+/* 3 índice */
+#indice{background:var(--green);color:#fff;padding-top:clamp(48px,6vw,84px)}
+.idx>li{border-top:2px solid rgb(255 255 255/.35);padding:clamp(20px,2.6vw,34px) 0}
+.idx .t{display:flex;align-items:baseline;gap:.35em;text-decoration:none;font-family:var(--disp);font-size:clamp(33px,6.4vw,88px);line-height:1}
+.idx a.t:hover b,.idx .sub a:hover span:first-child{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.idx b{font-weight:400}
+.idx .r{font:600 clamp(16px,1.6vw,22px)/1.2 var(--sans);margin-left:auto;white-space:nowrap}
+.idx .cap{font-size:17px;font-weight:600;margin-bottom:8px;display:block}
+.sub{columns:2;column-gap:clamp(28px,5vw,72px);margin-top:26px}
+.sub li{break-inside:avoid}
+.sub a,.sub button{display:flex;width:100%;gap:10px;align-items:baseline;min-height:46px;padding:9px 0;text-decoration:none;font-size:18px;text-align:left}
+.sub i{flex:1;border-bottom:2px dotted rgb(255 255 255/.5);transform:translateY(-4px)}
+.idx .soon .t{font-size:clamp(25px,3.4vw,46px)}
+.idx .soon .r{font-weight:500}
+
+/* 4 la regla, en Z */
+#capitulo-1{background:#fff}
+.z{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,72px) 24px;position:relative}
+.z1{grid-column:1/7;align-self:center}
+.z1 .cap{font-weight:700;color:var(--green);font-size:19px}
+.z1 h2{color:var(--blue);margin:12px 0 24px;font-size:clamp(50px,7.6vw,108px);line-height:.9}
+.z1 p.l{font-size:clamp(20px,1.8vw,25px);line-height:1.4;max-width:24em}
+.z2{grid-column:7/13;align-self:end}
+.meals{display:flex;align-items:end;justify-content:center;gap:2%}
+.meals li{text-align:center;flex:0 0 auto}
+.meals svg{width:100%;height:auto}
+.meals b{display:block;font:400 clamp(25px,3vw,42px)/1 var(--disp);color:var(--green);margin-top:14px}
+.meals span{font-weight:600;font-size:clamp(14.5px,1.2vw,17px)}
+.z2 figcaption{font-size:15px;color:var(--mut);margin-top:16px;text-align:center}
+.why{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.why li{position:relative;z-index:1;background:var(--sky);border-radius:26px;padding:28px 28px 30px;grid-row:1}
+.why h3{color:var(--blue);margin-bottom:10px}
+.why p{font-size:17px;line-height:1.5}
+.why li:nth-of-type(1){grid-column:3;margin-bottom:150px}
+.why li:nth-of-type(2){grid-column:2;margin:75px 0;background:var(--mint)}.why li:nth-of-type(2) h3{color:var(--green)}
+.why li:nth-of-type(3){grid-column:1;margin-top:150px}
+.z3{grid-column:1/8}
+.z3 p:first-child{font:400 clamp(30px,3.9vw,56px)/1.05 var(--disp);color:var(--green)}
+.z3 p+p{margin-top:16px;color:var(--mut);max-width:34em;font-size:17px}
+.z4{grid-column:8/13;align-self:end;justify-self:end}
+
+/* 5 alimentos */
+#alimentos{background:var(--blue);color:#fff}
+.top{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,68px)}
+.top p{font-size:clamp(19px,1.7vw,23px);line-height:1.4;max-width:32em}
+.foods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.foods>li{background:#fff;color:var(--ink);border-radius:30px;padding:clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,11vw,150px);gap:6px 20px;align-items:center}
+.foods h3{color:var(--blue)}.foods>li:nth-child(2) h3,.foods>li:nth-child(3) h3{color:var(--green)}
+.foods p{color:var(--mut);font-size:17px;margin-top:6px}
+.foods ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.foods ul li{background:var(--sky);border-radius:20px;padding:7px 15px;font-weight:600;font-size:16.5px}
+.foods>li:nth-child(2) ul li,.foods>li:nth-child(3) ul li{background:var(--mint)}
+#alimentos .c{color:#fff}
+
+/* 6 platos */
+#platos{background:#fff}
+#platos h2{color:var(--blue)}
+.dish{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:36px;overflow:clip;margin-top:24px;background:var(--sky);width:100%}
+.dish .pic{display:grid;place-items:center;padding:clamp(20px,3vw,44px);background:var(--blue)}
+.dish .pic svg{width:min(100%,420px);height:auto;transition:transform .7s var(--ease)}
+.dish:hover .pic svg{transform:rotate(14deg)}
+.dish .tx{padding:clamp(26px,4vw,64px);display:grid;gap:14px;align-content:center;justify-items:start}
+.dish h3{font-size:clamp(31px,3.8vw,54px);line-height:1;color:var(--blue)}
+.dish p{font-size:19px;line-height:1.45;max-width:26em}
+.dish .m{font-size:16px;font-weight:600;color:var(--mut)}
+.dish .btn{margin-top:10px}
+.dish:nth-of-type(even){background:var(--mint)}
+.dish:nth-of-type(even) .pic{order:2;background:var(--green)}
+.dish:nth-of-type(even) h3{color:var(--green)}
+
+/* receta */
+dialog{border:0;padding:0;margin:auto;width:min(1080px,100vw - 28px);max-width:none;max-height:min(880px,100dvh - 28px);border-radius:32px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .4s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+dialog::backdrop{background:rgb(6 18 58/.72)}
+.rec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.rh{background:var(--c);color:#fff;padding:32px;display:grid;gap:18px;align-content:start}
+.rh h2{font-size:clamp(34px,3.6vw,48px)}
+.rh svg{width:min(100%,300px);height:auto;margin:auto}
+.rh p{font-size:16.5px;line-height:1.45}
+.rb{padding:32px 34px 26px}
+.x{position:sticky;top:14px;margin:14px 14px -62px auto;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 14px rgb(6 18 58/.25);display:grid;place-items:center;z-index:5;color:var(--ink)}
+.rb h3{font-size:25px;color:var(--c);padding-right:60px}
+.por{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-weight:600}
+.por button{width:46px;height:46px;border-radius:50%;background:var(--sky);font-size:25px;line-height:1;font-weight:700;color:var(--blue)}
+.por button:disabled{opacity:.4;cursor:default}
+.por output{min-width:6.6em;text-align:center}
+.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:13px;padding:11px 0;border-bottom:1px solid #dbe4fa;cursor:pointer;font-size:17px;line-height:1.42}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid #7f95cf;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.ck input::after{content:"";width:7px;height:13px;margin-top:-4px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .2s var(--ease)}
+.ck input:checked{background:var(--c);border-color:var(--c)}.ck input:checked::after{transform:rotate(45deg) scale(1)}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.ck+h3{margin-top:28px}
+.tip{background:var(--mint);border-radius:18px;padding:16px 20px;margin-top:20px;font-size:16.5px;line-height:1.48}
+.tip+.tip{background:var(--sky);margin-top:10px}
+.rn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.lk{min-height:46px;padding:0 18px;border-radius:23px;border:2px solid #c4d2f5;font-weight:600;font-size:16px}
+.lk:hover{border-color:var(--blue)}
+.rn span{font-size:15px;color:var(--mut);font-weight:600}
+
+/* 11 fuentes */
+#fuentes{background:var(--deep);color:#dfe8ff}
+#fuentes h2{color:#fff;font-size:clamp(36px,4.6vw,60px);margin-bottom:28px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.two p+p{margin-top:16px}
+#fuentes .c{color:#fff}
+.refs li{display:grid;grid-template-columns:1.8em 1fr;padding:12px 0;border-top:1px solid rgb(255 255 255/.22);font-size:16px;line-height:1.45;scroll-margin-top:40px}
+.refs li:target{background:rgb(255 255 255/.12)}
+.refs a{color:#fff;font-weight:600}
+
+/* barra de lectura */
+#bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,120px);z-index:30;display:flex;align-items:center;background:#fff;color:var(--ink);border-radius:29px;box-shadow:0 8px 34px rgb(6 18 58/.32);padding:5px;transition:transform .4s var(--ease);visibility:hidden}
+#bar.on{transform:translate(-50%,0);visibility:visible}
+#bar button,#bar a{height:46px;min-width:46px;display:grid;place-items:center;border-radius:23px;text-decoration:none;font-weight:700;font-size:16px}
+#bar a{padding:0 16px;background:var(--sky);color:var(--blue)}
+#bar button:hover{background:var(--sky)}#bar button:disabled{opacity:.3;cursor:default;background:none}
+#bar p{padding:0 10px;font-size:15.5px;font-weight:600;white-space:nowrap}
+
+@media(max-width:899px){
+ .z1,.z2,.z3,.z4{grid-column:1/-1}.z4{justify-self:start}
+ .why{grid-template-columns:minmax(0,1fr);gap:16px}
+ .why li:nth-of-type(n){grid-column:1;grid-row:auto;margin:0}
+ .why li:nth-of-type(1){margin-left:14%}.why li:nth-of-type(2){margin-inline:7%}.why li:nth-of-type(3){margin-right:14%}
+ .foods{grid-template-columns:minmax(0,1fr)}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+ body{font-size:17px}
+ .sub{columns:1}
+ .idx .t{flex-wrap:wrap}.idx .r{margin-left:0;width:100%;margin-top:10px}
+ .dish{grid-template-columns:minmax(0,1fr);border-radius:28px}.dish:nth-of-type(even) .pic{order:0}
+ .dish .pic svg{width:min(78%,300px)}
+ .rec{grid-template-columns:minmax(0,1fr)}.rh{padding:24px 22px;grid-template-columns:minmax(0,1fr) 118px;align-items:center}.rh h2{padding-right:0;grid-column:1/-1;margin-right:56px}.rh svg{grid-column:2;grid-row:2/4}
+ .rh p{grid-column:1}
+ .rb{padding:24px 20px}.rb h3{padding-right:0}
+ .why li:nth-of-type(n){padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main>
+
+<section id="portada" data-p="1">
+  <h1><span>¿Comes</span> <span class="flip">al revés?</span></h1>
+  <div class="pitch">
+    <p>Un café corto en la mañana. Un plato gigante en la noche.</p>
+    <a class="btn" href="#intro" id="cta">Dale la vuelta <svg class="dn" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 11l6 6 6-6"/></svg></a>
+  </div>
+  <div class="spill" aria-hidden="true"><svg viewBox="0 0 1000 400" preserveAspectRatio="none"><path fill="#0b36a8" d="M0 330C50 300 86 322 130 296C196 256 196 172 262 128C318 90 352 112 402 66C452 20 540 14 598 58C640 90 690 78 738 128C796 188 780 246 846 286C898 318 950 290 1000 322V400H0Z"/><path fill="#fff" d="M0 344C50 314 86 336 130 310C196 270 200 186 266 142C322 104 356 126 406 80C456 34 536 28 594 72C636 104 686 92 734 142C792 202 776 260 842 300C894 332 950 304 1000 336V401H0Z"/></svg></div>
+  <div class="egg" id="egg" aria-hidden="true"></div>
+</section>
+
+<section id="intro" class="pg" data-p="2" aria-label="Introducción"><div class="in">
+  <div class="clock">
+    <p><small>8 de la mañana</small><span>Café, y a correr.</span></p>
+    <p><small>11 de la mañana</small><span>Hambre.</span></p>
+    <p><small>4 de la tarde</small><span>Lo que haya.</span></p>
+    <p><small>9 de la noche</small><span>Te comes el día entero.</span></p>
+  </div>
+  <div class="turn" id="turn">
+    <p>Ahora imagina llegar al mediodía sin haber pensado en comida.</p>
+    <p>Sentarte en la mañana frente a un plato de verdad. Pan caliente. Huevos cremosos. Tiempo para ti.</p>
+    <p class="g">Sin contar calorías. Sin ingredientes raros. Con lo que ya tienes en la cocina.</p>
+  </div>
+  <div class="go"><a class="btn" href="#capitulo-1">Pruébalo gratis aquí</a><span>Diez minutos y un sartén. Puedes empezar mañana.</span></div>
+  <p class="hang">Son tres reglas.<br>La primera dice:</p>
+</div></section>
+
+<section id="indice" class="pg" data-p="3" aria-labelledby="hi"><div class="in">
+  <h2 id="hi" class="vh">Índice</h2>
+  <ol class="idx">
+    <li><span class="cap">Capítulo 1</span><a class="t" href="#capitulo-1"><b>Desayuna como rey</b><span class="r">Páginas 4 a 10</span></a><ul class="sub" id="sub"></ul></li>
+    <li class="soon"><span class="t"><b>Capítulo 2</b><span class="r">En preparación</span></span></li>
+    <li class="soon"><span class="t"><b>Capítulo 3</b><span class="r">En preparación</span></span></li>
+  </ol>
+</div><span class="num">3</span></section>
+
+<section id="capitulo-1" class="pg" data-p="4" aria-labelledby="h1c"><div class="in z">
+  <div class="z1"><p class="cap">Capítulo 1</p><h2 id="h1c">Desayuna como rey</h2><p class="l">El desayuno es la comida más fuerte del día. Más que el almuerzo y mucho más que la cena.</p></div>
+  <figure class="z2"><ul class="meals" id="meals"></ul><figcaption>Reparto de calorías del día que probó un ensayo de 2022 <a class="c" href="#f1">1</a></figcaption></figure>
+  <ul class="why">
+    <li><h3>Menos hambre el resto del día</h3><p>Treinta personas comieron lo mismo repartido de dos formas. Con el desayuno grande sintieron menos hambre que con la cena grande <a class="c" href="#f1">1</a>.</p></li>
+    <li><h3>Menos picoteo en la noche</h3><p>En 20 chicas con sobrepeso que no desayunaban, un desayuno alto en proteína redujo los snacks grasosos de la noche <a class="c" href="#f2">2</a>.</p></li>
+    <li><h3>La energía llega cuando la usas</h3><p>Trabajas, estudias y te mueves de día. Tiene sentido comer fuerte antes de todo eso, y no antes de dormir.</p></li>
+  </ul>
+  <div class="z3"><p>Mueve comida de la noche a la mañana. <span style="white-space:nowrap">No la sumes.</span></p><p>Agregar un desayuno sin quitar nada subió cerca de 260 kcal al día en una revisión de 13 ensayos <a class="c" href="#f3">3</a>. Por eso la cena se achica cuando el desayuno crece.</p></div>
+  <div class="z4"><a class="btn" href="#alimentos">Ver qué poner en el plato</a></div>
+</div><span class="num">4</span></section>
+
+<section id="alimentos" class="pg" data-p="5" aria-labelledby="h2c"><div class="in">
+  <div class="top"><h2 id="h2c">Lo que hace fuerte a un desayuno</h2><p>Fuerte no es solo grande. Elige al menos un alimento de cada grupo <a class="c" href="#f4">4</a>.</p></div>
+  <ul class="foods" id="foods"></ul>
+</div><span class="num">5</span></section>
+
+<section id="platos" class="pg" data-p="6" aria-labelledby="h3c"><div class="in">
+  <div class="top"><h2 id="h3c">Cuatro desayunos de rey</h2><p>Simples, con ingredientes comunes y listos en 12 minutos o menos.</p></div>
+  <div id="dishes"></div>
+</div><span class="num">6</span></section>
+
+<section id="fuentes" class="pg" data-p="11" aria-labelledby="hf"><div class="in">
+  <h2 id="hf">Letra chica, en grande</h2>
+  <div class="two"><div>
+    <p><b>¿Sirve para bajar de peso?</b> Los estudios no coinciden. En el ensayo de 2022, los dos repartos bajaron lo mismo <a class="c" href="#f1">1</a>. En uno de 2013, con mujeres con síndrome metabólico, bajó más el grupo del desayuno grande <a class="c" href="#f5">5</a>.</p>
+    <p><b>¿Es para todos?</b> Si tienes diabetes, estás embarazada, tomas medicamentos o tuviste un trastorno alimentario, consulta con un profesional antes de cambiar tus comidas.</p>
+    <p>Contenido educativo. No reemplaza una consulta médica o nutricional.</p></div>
+    <ol class="refs" id="refs"></ol></div>
+</div><span class="num">11</span></section>
+</main>
+
+<div id="bar" role="navigation" aria-label="Páginas"><button id="bp" aria-label="Página anterior">‹</button><p id="bt" aria-live="polite"></p><button id="bn" aria-label="Página siguiente">›</button><a href="#indice">Índice</a></div>
+<dialog id="dlg" aria-labelledby="rt"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ───── Dibujos: vista desde arriba, luz desde la izquierda ───── */
+let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R=(a,b)=>a+(b-a)*rnd();
+const at=(x,y,s,r,g)=>`<g transform="translate(${x} ${y}) rotate(${r||0}) scale(${s??1})">${g}</g>`;
+const dots=(n,rad,f)=>Array.from({length:n},()=>{const a=R(0,6.28),d=Math.sqrt(rnd())*rad;return f((Math.cos(a)*d).toFixed(1),(Math.sin(a)*d).toFixed(1))}).join('');
+const SH='fill="#06123a" fill-opacity=".2"';
+const BR='M-40-18C-56-24-52-52-30-53H30C52-52 56-24 40-18V40Q40 50 30 50H-30Q-40 50-40 40Z';
+const D={
+ toast:()=>`<path d="${BR}" ${SH} transform="translate(5 7)"/><path d="${BR}" fill="#a9571b"/><path d="${BR}" fill="#f4cf90" transform="translate(-1 -1) scale(.87)"/>${dots(16,32,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.4" fill="#d59c55"/>`)}<path d="M-34-30C-38-42-28-45-20-45" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>`,
+ palta:()=>{const p='M0-58C17-58 23-38 32-14C45 16 34 52 0 52S-45 16-32-14C-23-38-17-58 0-58Z';return`<path d="${p}" ${SH} transform="translate(5 7)"/><path d="${p}" fill="#23501c"/><path d="${p}" fill="#a8cf4a" transform="translate(0 0) scale(.9)"/><path d="${p}" fill="#eef2ad" transform="translate(0 1) scale(.74)"/><circle cy="17" r="18" fill="#6d3614"/><path d="M-10 12A13 13 0 0 1 0 5" fill="none" stroke="#c98a55" stroke-width="5" stroke-linecap="round"/>`},
+ fan:()=>Array.from({length:6},(_,i)=>at(-30+i*12,(i%2)*2,1,72+i*5,`<path d="M-36 0Q0-30 36 0Q0-8-36 0Z" fill="#2f6322"/><path d="M-33-1Q0-25 33-1Q0-7-33-1Z" fill="#cfe27c"/><path d="M-26-5Q0-15 26-5Q0-6-26-5Z" fill="#f1f3b4"/>`)).join(''),
+ tomate:()=>`<circle cx="3" cy="5" r="40" ${SH}/><circle r="40" fill="#cf2416"/><circle r="34" fill="#f4573f"/>${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a})"><path d="M0-9C10-14 11-28 0-29S-10-14 0-9Z" fill="#fb9a78"/><circle cx="-3" cy="-21" r="1.8" fill="#ffe9ad"/><circle cx="3" cy="-17" r="1.8" fill="#ffe9ad"/></g>`).join('')}<path d="M-28-22A36 36 0 0 1-8-34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>`,
+ moneda:()=>`<circle cx="2" cy="4" r="22" ${SH}/><circle r="22" fill="#e7c552"/><circle r="19.5" fill="#fbefbd"/><circle r="9" fill="#f3dc8d"/><g fill="#8a6a2c"><circle cy="-4" r="1.7"/><circle cx="-4" cy="3" r="1.7"/><circle cx="4" cy="3" r="1.7"/></g>`,
+ banana:()=>{const p='M-58-26C-46 30 26 52 60 14C64 9 60 4 54 6C16 20-22 0-44-34C-48-40-59-36-58-26Z';return`<path d="${p}" ${SH} transform="translate(4 8)"/><path d="${p}" fill="#ffd12e"/><path d="M-52-24C-36 22 20 38 56 12" fill="none" stroke="#e2a70c" stroke-width="4"/><path d="M-58-26C-59-36-48-40-44-34L-46-28Z" fill="#5d3b14"/><circle cx="58" cy="10" r="5" fill="#5d3b14"/>`},
+ arandano:()=>`<circle cx="2" cy="4" r="15" ${SH}/><circle r="15" fill="#3458b8"/><path d="M0-7L2-2 7-2 3 1 5 6 0 3-5 6-3 1-7-2-2-2Z" fill="#152a66"/><path d="M-10-6A12 12 0 0 1-3-11" fill="none" stroke="#b7ccff" stroke-width="3" stroke-linecap="round"/>`,
+ frutilla:()=>`<path d="M0 34C-34 12-32-22-14-24Q0-26 0-18Q0-26 14-24C32-22 34 12 0 34Z" ${SH} transform="translate(3 5)"/><path d="M0 34C-34 12-32-22-14-24Q0-26 0-18Q0-26 14-24C32-22 34 12 0 34Z" fill="#de2b33"/><path d="M0 24C-20 8-20-12-9-14Q0-14 0-8Q0-14 9-14C20-12 20 8 0 24Z" fill="#f78a83"/><path d="M0 14C-8 4-8-4 0-4S8 4 0 14Z" fill="#ffe3dc"/><path d="M-13-24Q-6-34 0-26Q6-34 13-24Q5-19 0-24Q-5-19-13-24Z" fill="#2f8a3c"/>`,
+ almendra:()=>`<path d="M0-22C14-8 14 12 0 20S-14-8 0-22Z" ${SH} transform="translate(2 3)"/><path d="M0-22C14-8 14 12 0 20S-14-8 0-22Z" fill="#b06a2c"/><path d="M0-15V14M-5-6Q-6 4-4 11M5-6Q6 4 4 11" stroke="#7d4417" stroke-width="1.6" fill="none"/>`,
+ nuez:()=>`<path d="M-3-22C-26-26-32 2-20 14C-14 24-4 22 0 14C4 22 16 24 22 12C32 0 24-26 3-22Q0-20-3-22Z" ${SH} transform="translate(3 4)"/><path d="M-3-22C-26-26-32 2-20 14C-14 24-4 22 0 14C4 22 16 24 22 12C32 0 24-26 3-22Q0-20-3-22Z" fill="#b9793a"/><path d="M0-19V13M-7-15Q-16-10-11-4T-15 8M8-15Q17-9 11-3T15 8" stroke="#7a4518" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ hoja:()=>`<path d="M0-54C31-34 32 8 0 36C-32 8-31-34 0-54Z" ${SH} transform="translate(4 5)"/><path d="M0-54C31-34 32 8 0 36C-32 8-31-34 0-54Z" fill="#1f8a43"/><path d="M0-54C31-34 32 8 0 36Z" fill="#2ba354"/><path d="M0-46V54M0-24L16-34M0-24L-16-34M0-2L20-14M0-2L-20-14M0 18L14 8M0 18L-14 8" stroke="#bdeac5" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+ poroto:()=>`<ellipse cx="1.5" cy="2.5" rx="10" ry="6.5" ${SH}/><ellipse rx="10" ry="6.5" fill="#2a1714"/><path d="M-5-3Q0-5 4-3" stroke="#9b7a72" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ lima:()=>`<circle cx="3" cy="4" r="26" ${SH}/><circle r="26" fill="#3b9a2d"/><circle r="22.5" fill="#f3fbd6"/>${[0,1,2,3,4,5,6,7].map(i=>`<path transform="rotate(${i*45})" d="M-1.5-4L-6.5-19Q0-23 6.5-19L1.5-4Z" fill="#b8dc5a"/>`).join('')}`,
+ tortilla:()=>`<circle cx="4" cy="6" r="50" ${SH}/><circle r="50" fill="#dfa544"/><circle r="46" fill="#f4cd7b"/>${dots(9,38,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="${R(3,6).toFixed(1)}" ry="${R(2,4).toFixed(1)}" fill="#c4812b" fill-opacity=".7"/>`)}`,
+ huevo:()=>`<path d="M-34-20C-26-44 8-42 20-34C40-26 46-4 36 14C28 36 2 40-14 34C-38 32-46 2-34-20Z" ${SH} transform="translate(3 5)"/><path d="M-34-20C-26-44 8-42 20-34C40-26 46-4 36 14C28 36 2 40-14 34C-38 32-46 2-34-20Z" fill="#fff"/><circle cx="1" cy="0" r="17" fill="#f59f00"/><circle r="16" fill="#ffc20e"/><path d="M-9-5A11 11 0 0 1-2-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ revuelto:()=>{let o='';for(let i=0;i<22;i++){const a=i*2.4,d=6.2*Math.sqrt(i)*1.35,x=Math.cos(a)*d*1.25,y=Math.sin(a)*d*.95,r=R(11,16);o+=`<circle cx="${(x+2).toFixed(1)}" cy="${(y+4).toFixed(1)}" r="${r.toFixed(1)}" fill="#e09a00"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${i%3?'#ffd447':'#ffe27a'}"/>`}return o+dots(12,34,(x,y)=>`<rect x="${x}" y="${y}" width="5" height="3" rx="1" fill="${rnd()>.5?'#e23c28':'#2f8a3c'}" transform="rotate(${R(0,90)|0} ${x} ${y})"/>`)},
+ avena:(r,c='#ecd2a2',e='#cfa868')=>`<circle r="${r}" fill="${c}"/>${dots(70,r-6,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.4" ry="2.6" fill="${rnd()>.5?e:'#f8e8c6'}" transform="rotate(${R(0,180)|0} ${x} ${y})"/>`)}`,
+ corona:()=>`<path d="M-54 34L-62-22L-32 4L0-42L32 4L62-22L54 34Z" fill="#f0a400"/><path d="M-54 34L-62-22L-32 4L0-42V34Z" fill="#ffd042"/><rect x="-56" y="30" width="112" height="17" rx="6" fill="#d98a00"/><g fill="#fff2c2"><circle cx="-62" cy="-26" r="8"/><circle cy="-47" r="9"/><circle cx="62" cy="-26" r="8"/></g><circle cy="12" r="8" fill="#1149dc"/><circle cx="-32" cy="18" r="5.5" fill="#0b7a44"/><circle cx="32" cy="18" r="5.5" fill="#0b7a44"/>`
+};
+const plate=g=>`<ellipse cx="7" cy="12" rx="118" ry="118" fill="#06123a" fill-opacity=".22"/><circle r="118" fill="#fff"/><circle r="92" fill="#eef3ff"/><circle r="90" fill="#fbfcff"/>${g}`;
+const bowl=(col,g)=>`<ellipse cx="7" cy="12" rx="116" ry="116" fill="#06123a" fill-opacity=".22"/><circle r="116" fill="${col}"/><circle r="104" fill="#06123a" fill-opacity=".22"/>${g}<path d="M-98-52A111 111 0 0 1-40-104" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
+const svg=(g,b=128)=>`<svg viewBox="${-b} ${-b} ${2*b} ${2*b}" aria-hidden="true">${g}</svg>`;
+const PIC={
+ huevos:()=>{sd=11;return plate(at(-34,-34,.98,-14,D.toast())+at(-34,-32,.88,-20,D.fan())+at(30,26,1,0,D.revuelto())+at(-52,50,.55,10,D.tomate())+at(-14,70,.48,40,D.tomate())+at(62,-46,.62,36,D.hoja())+at(38,-62,.52,-8,D.hoja()))},
+ avena:()=>{sd=23;return bowl('#fff',D.avena(99)+[[-58,-34],[-32,-54],[0,-62],[32,-54],[58,-34]].map((p,i)=>at(p[0],p[1],1.05,i*30,D.moneda())).join('')+at(-22,30,.9,10,D.nuez())+at(26,22,.85,80,D.nuez())+at(4,62,.85,200,D.nuez())+dots(46,46,(x,y)=>`<circle cx="${x}" cy="${+y+18}" r="1.6" fill="#8a4a1c"/>`))},
+ yogur:()=>{sd=41;return bowl('#5ad08b',`<circle r="99" fill="#fffaf0"/><path d="M-70 10C-50-60 50-70 66-10C74 40-10 62-26 20C-32-6 14-20 22 6" fill="none" stroke="#efe3cf" stroke-width="9" stroke-linecap="round"/>`+at(-40,-34,.42,0,D.avena(92,'#e3b56b','#b97a30'))+at(32,-40,1.02,20,D.frutilla())+at(62,-2,.95,70,D.frutilla())+at(28,4,.9,-20,D.frutilla())+[[-46,28],[-22,44],[-50,54],[-20,16],[4,60]].map(p=>at(p[0],p[1],1,0,D.arandano())).join('')+at(38,46,.95,30,D.almendra())+at(58,32,.95,-40,D.almendra())+at(-4,-66,.95,70,D.almendra())+dots(26,80,(x,y)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#33405f"/>`))},
+ porotos:()=>{sd=77;const t=(x,y,r)=>at(x,y,1.06,r,D.tortilla()+`<path d="M-34-8C-30-36 20-38 32-18C42 6 26 34 0 34S-38 14-34-8Z" fill="#573129"/>`+dots(14,28,(a,b)=>at(a,b,.85,R(0,180)|0,D.poroto()))+at(1,-1,.72,r,D.huevo()));return plate(t(-36,-28,0)+t(40,30,120)+at(48,-56,.95,12,D.lima())+at(-54,52,.5,0,D.tomate())+at(-24,72,.4,30,D.tomate())+at(-74,24,.34,-50,D.hoja())+at(12,-76,.34,60,D.hoja()))},
+ almuerzo:()=>{sd=9;return plate(at(-34,-26,.9,-30,D.hoja())+at(-6,-44,.9,14,D.hoja())+at(-48,16,.8,-70,D.hoja())+at(40,-26,.62,0,D.tomate())+at(32,34,.6,0,D.avena(56,'#f3e6c5','#d9bf86'))+at(-20,44,1,0,dots(12,24,(a,b)=>at(a,b,1.1,R(0,180)|0,D.poroto()))))},
+ cena:()=>{sd=3;return bowl('#fff',`<circle r="99" fill="#4fae55"/><path d="M-50 20C-40-40 40-50 50-6C54 30-6 40-14 12" fill="none" stroke="#d9f5c8" stroke-width="9" stroke-linecap="round"/>`+at(10,-6,.5,30,D.hoja()))}
+};
+
+/* ───── Portada: la corona parte abajo y sube al girar ───── */
+{ sd=19;const ring=[['toast',.17],['arandano',.2],['palta',.165],['frutilla',.2],['banana',.16],['almendra',.24],['hoja',.17],['nuez',.25]];
+  const items=ring.map(([n,s],i)=>{const a=(42+i*(276/(ring.length-1)))/57.2958-1.5708,r=n==='almendra'||n==='nuez'||n==='arandano'?92:97;let g=at((Math.cos(a)*r*1.02).toFixed(1),(Math.sin(a)*r*1.02).toFixed(1),s*({arandano:4.4,almendra:3.4,nuez:2.5,frutilla:2.9}[n]||3)*.8,a*57.3+90,D[n]());return g}).join('');
+  $('#egg').innerHTML=`<svg viewBox="-128 -128 256 256"><g id="spin" transform="rotate(180)"><g class="nudge" style="transform-origin:0 0">${items}</g></g></svg>
+  <svg viewBox="-128 -128 256 256"><circle cx="4" cy="6" r="56" fill="#0b1d4d" fill-opacity=".12"/><circle r="55" fill="#f7a400"/><circle cx="-1.5" cy="-2" r="52.5" fill="#ffc20e"/><path d="M-38-14C-36-30-24-40-10-42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="-41" r="4" fill="#fff"/></svg>
+  <svg viewBox="-128 -128 256 256"><g id="spin2" transform="rotate(180)"><g class="nudge" style="transform-origin:0 0">${at(0,-68,.62,0,D.corona())}</g></g></svg>`;
+}
+const spin=$('#spin'),spin2=$('#spin2'),flip=$('.flip'),port=$('#portada');let tick=0;
+function onScroll(){tick=0;const h=port.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(h*.5))),e=p*p*(3-2*p);
+  if(!RM){const r=`rotate(${(180-180*e).toFixed(2)})`;spin.setAttribute('transform',`rotate(${(180-180*e).toFixed(2)})`);spin2.setAttribute('transform',r);flip.style.transform=`rotate(${(180-180*Math.min(1,e*2.2)).toFixed(2)}deg)`}
+  const line=innerHeight*.74;for(const w of words)if(!w.on&&w.el.getBoundingClientRect().top<line){w.on=1;w.el.classList.add('on')}}
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});addEventListener('resize',onScroll);
+
+/* ───── Introducción: cada palabra se enciende al bajar ───── */
+$$('.clock span,.turn p').forEach(e=>{const t=e.textContent;e.innerHTML=`<span class="vh">${t}</span><span aria-hidden="true">${t.split(' ').map(w=>`<span class="w${RM?' on':''}">${w}</span>`).join(' ')}</span>`});
+const words=$$('.w').map(el=>({el,on:RM}));
+
+/* ───── Capítulo 1 ───── */
+$('#meals').innerHTML=[['huevos','Desayuno',45],['almuerzo','Almuerzo',35],['cena','Cena',20]].map(([k,n,v],i)=>`<li style="width:${(37*Math.sqrt(v/45)).toFixed(1)}%">${i?'':`<svg viewBox="-80 -60 160 112" style="width:52%;margin:0 auto -9%;position:relative;z-index:1" aria-hidden="true">${D.corona()}</svg>`}${svg(PIC[k]())}<b>${v}%</b><span>${n}</span></li>`).join('');
+$('#foods').innerHTML=[
+ ['Proteína','Te deja satisfecho por más tiempo.',svg(at(-10,-14,1.5,0,D.huevo())+at(38,48,1.7,20,dots(9,17,(a,b)=>at(a,b,1,R(0,180)|0,D.poroto()))),84),['Huevos','Yogur natural','Queso fresco','Porotos o frijoles','Lentejas','Atún','Pollo']],
+ ['Granos integrales','Su fibra hace que se digieran más lento.',svg(at(-8,0,1.15,-10,D.toast()),84),['Avena','Pan integral','Tortilla de maíz','Quinoa','Arroz integral']],
+ ['Grasas buenas','Dan sabor y cuerpo al plato.',svg(at(-16,0,1.15,-14,D.palta())+at(48,34,1.2,20,D.almendra())+at(44,-32,1,0,D.nuez()),84),['Palta o aguacate','Nueces','Almendras','Maní','Semillas de chía','Aceite de oliva']],
+ ['Fruta y verdura','Agregan fibra, agua y color.',svg(at(-22,-18,1.15,0,D.tomate())+at(38,14,1.35,10,D.frutilla())+at(-18,46,1.35,0,D.arandano()),84),['Plátano o banana','Frutillas o fresas','Arándanos','Manzana','Tomate','Espinaca']]
+].map((f,i)=>`<li><div><h3>${f[0]}</h3><p>${f[1]}</p></div>${f[2].replace('"true">','"true"><circle r="84" fill="'+(i%3?'#d9f5e4':'#d3e0ff')+'"/>')}<ul>${f[3].map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
+
+/* ───── Recetas: cantidades para 1 persona ───── */
+const REC=[
+ {id:'huevos',n:'Huevos revueltos con palta',p:7,t:10,c:'#1149dc',d:'Huevos cremosos con tomate, sobre pan integral tostado y palta aplastada.',
+  i:[[2,'huevo','huevos'],[1,'tomate mediano','tomates medianos'],[2,'rebanada de pan integral','rebanadas de pan integral'],[.5,'palta (aguacate) madura','paltas (aguacates) maduras'],[1,'cucharadita de aceite de oliva','cucharaditas de aceite de oliva'],[0,'Sal y pimienta al gusto']],
+  s:['Pica el tomate en cubos. Bate los huevos con una pizca de sal.','Calienta el aceite en un sartén a fuego medio. Cocina el tomate 2 minutos.','Baja el fuego y agrega los huevos. Revuelve despacio con una espátula, 2 a 3 minutos, hasta que cuajen y no quede líquido.','Mientras tanto, tuesta el pan.','Aplasta la palta sobre el pan con sal y pimienta. Sirve los huevos al lado o encima.'],
+  k:'Retira los huevos apenas cuajen. Siguen cocinándose con el calor del sartén.',v:'Sin palta, usa queso fresco. Sin pan, usa tortilla de maíz.',a:'huevo y gluten'},
+ {id:'avena',n:'Avena cremosa con plátano',p:8,t:10,c:'#0b7a44',d:'Caliente y suave, con nueces, canela y mantequilla de maní.',
+  i:[[.5,'taza de avena en hojuelas','tazas de avena en hojuelas'],[1,'taza de leche o bebida vegetal','tazas de leche o bebida vegetal'],[.25,'taza de agua','tazas de agua'],[1,'plátano (banana)','plátanos (bananas)'],[2,'cucharada de nueces picadas','cucharadas de nueces picadas'],[1,'cucharada de mantequilla de maní','cucharadas de mantequilla de maní'],[.5,'cucharadita de canela','cucharaditas de canela']],
+  s:['Pon la avena, la leche, el agua y la canela en una olla pequeña.','Cocina a fuego medio bajo 5 a 7 minutos. Revuelve seguido para que no se pegue.','Aplasta la mitad del plátano y mézclala en la olla. Endulza sin azúcar.','Apaga cuando esté cremosa. Si quedó muy espesa, agrega un poco de leche.','Sirve con el resto del plátano en rodajas, las nueces y la mantequilla de maní.'],
+  k:'Usa un plátano bien maduro. Mientras más manchas tenga, más dulce queda.',v:'Sin maní ni nueces, usa semillas de chía y un yogur natural.',a:'lácteos si usas leche, maní y nueces. La avena puede tener trazas de gluten'},
+ {id:'yogur',n:'Yogur con fruta y avena dorada',p:9,t:8,c:'#1149dc',d:'El más rápido de los cuatro. Frío, crujiente y casi sin lavar.',
+  i:[[1,'taza de yogur natural sin azúcar','tazas de yogur natural sin azúcar'],[1/3,'taza de avena en hojuelas','tazas de avena en hojuelas'],[1,'taza de fruta picada, como frutillas y arándanos','tazas de fruta picada, como frutillas y arándanos'],[2,'cucharada de almendras','cucharadas de almendras'],[1,'cucharada de semillas de chía','cucharadas de semillas de chía']],
+  s:['Pon la avena y las almendras en un sartén seco, a fuego medio.','Mueve 3 a 4 minutos, hasta que huelan a tostado y se doren. Déjalas enfriar un par de minutos.','Lava y pica la fruta.','Sirve el yogur en un bol. Agrega la fruta, la avena dorada, las almendras y la chía.'],
+  k:'Dora avena para toda la semana y guárdala en un frasco cerrado. Así tardas 3 minutos.',v:'El yogur griego natural tiene más proteína. También sirve yogur vegetal sin azúcar.',a:'lácteos y almendras. La avena puede tener trazas de gluten'},
+ {id:'porotos',n:'Tostadas de porotos con huevo',p:10,t:12,c:'#0b7a44',d:'Porotos o frijoles aplastados, tortilla dorada, huevo y limón. El más contundente.',
+  i:[[2,'tortilla de maíz','tortillas de maíz'],[.75,'taza de porotos (frijoles) negros cocidos','tazas de porotos (frijoles) negros cocidos'],[2,'huevo','huevos'],[.5,'tomate picado','tomates picados'],[2,'cucharadita de aceite de oliva','cucharaditas de aceite de oliva'],[.25,'cucharadita de comino','cucharaditas de comino'],[.5,'limón','limones'],[0,'Sal al gusto y cilantro, si te gusta']],
+  s:['Aplasta los porotos con un tenedor, junto con el comino, una pizca de sal y 2 cucharadas de agua por persona.','Caliéntalos en un sartén con la mitad del aceite, 3 a 4 minutos. Resérvalos.','Dora las tortillas en el sartén seco, 1 minuto por lado.','Fríe los huevos con el resto del aceite. Tapa el sartén 3 a 4 minutos, hasta que la clara y la yema estén firmes.','Arma: tortilla, porotos, huevo y tomate. Termina con limón y cilantro.'],
+  k:'Si usas porotos en lata, enjuágalos para bajar la sal.',v:'Sin huevo, usa queso fresco o más porotos con palta.',a:'huevo'}];
+$('#dishes').innerHTML=REC.map(r=>`<article class="dish"><div class="pic">${svg(PIC[r.id]())}</div><div class="tx"><h3>${r.n}</h3><p>${r.d}</p><p class="m">${r.t} minutos, 1 persona</p><button class="btn" data-r="${r.id}" aria-label="Ver receta: ${r.n}">Ver receta</button></div></article>`).join('');
+$('#sub').innerHTML=[['La comida más fuerte y por qué',4,'capitulo-1'],['Lista de alimentos',5,'alimentos'],['Cuatro desayunos de rey',6,'platos']].map(x=>`<li><a href="#${x[2]}"><span>${x[0]}</span><i></i><span>${x[1]}</span></a></li>`).join('')+REC.map(r=>`<li><button data-r="${r.id}"><span>${r.n}</span><i></i><span>${r.p}</span></button></li>`).join('');
+
+const KEY='comes-al-reves';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const FR=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
+const qty=q=>{let w=Math.floor(q+.01),f=FR.reduce((a,b)=>Math.abs(b[0]-(q-w))<Math.abs(a[0]-(q-w))?b:a);if(f[0]===1){w++;f=FR[0]}return[w||'',f[1]].filter(Boolean).join(' ')};
+const ing=(x,p)=>x[0]?`<b>${qty(x[0]*p)}</b> ${x[0]*p>1.01?x[2]:x[1]}`:x[1];
+const dlg=$('#dlg');let cur=null,from=null;
+const S=id=>{const s=st[id];return s&&Array.isArray(s.i)&&Array.isArray(s.s)?s:st[id]={p:1,i:[],s:[]}};
+function draw(){const r=REC[cur],s=S(r.id);
+  dlg.style.setProperty('--c',r.c);
+  dlg.innerHTML=`<button class="x" aria-label="Cerrar receta"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  <div class="rec"><div class="rh"><h2 id="rt" tabindex="-1">${r.n}</h2>${svg(PIC[r.id]())}<p>${r.d}</p><p><b>${r.t} minutos</b><br>Contiene ${r.a}.</p></div>
+  <div class="rb"><h3>Ingredientes</h3><div class="por"><button id="pm" aria-label="Menos personas">−</button><output id="po" aria-live="polite"></output><button id="pp" aria-label="Más personas">+</button></div><ul class="ck" id="li"></ul>
+  <h3>Cómo se hace</h3><ol class="ck">${r.s.map((x,i)=>`<li><label><input type="checkbox" id="s-${r.id}-${i}" data-k="s" data-i="${i}"${s.s.includes(i)?' checked':''}><span><b>${i+1}.</b> ${x}${r.id==='porotos'&&i===3?' <a class="c" href="#f6">6</a>':''}</span></label></li>`).join('')}</ol>
+  <p class="tip"><b>Truco.</b> ${r.k}</p><p class="tip"><b>Cambios.</b> ${r.v}</p>
+  <div class="rn"><button class="lk" id="rp">${cur?'Receta anterior':'Volver a los platos'}</button><span>Página ${r.p}</span><button class="lk" id="rx">${cur<REC.length-1?'Receta siguiente':'Terminar capítulo'}</button></div>
+  <div class="rn" style="margin-top:12px"><button class="lk" id="cp">Copiar ingredientes</button><button class="lk" id="cl">Desmarcar todo</button></div></div></div>`;
+  portions();dlg.scrollTop=0;bar()}
+function portions(){const r=REC[cur],s=S(r.id);$('#po').textContent=s.p===1?'1 persona':s.p+' personas';$('#pm').disabled=s.p<=1;$('#pp').disabled=s.p>=8;
+  $('#li').innerHTML=r.i.map((x,i)=>`<li><label><input type="checkbox" id="i-${r.id}-${i}" data-k="i" data-i="${i}"${s.i.includes(i)?' checked':''}><span>${ing(x,s.p)}</span></label></li>`).join('')}
+function open(i,el){if(el)from=el;cur=i;draw();if(!dlg.open)dlg.showModal();$('#rt').focus({preventScroll:true})}
+dlg.addEventListener('change',e=>{const t=e.target,a=S(REC[cur].id)[t.dataset.k],i=+t.dataset.i;if(!a)return;t.checked?a.push(i):a.splice(a.indexOf(i),1);save()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();if(e.target.closest('.c')){from=null;return dlg.close()}
+  const b=e.target.closest('button');if(!b)return;const s=S(REC[cur].id);
+  if(b.className==='x')dlg.close();else if(b.id==='pm'||b.id==='pp'){s.p=Math.min(8,Math.max(1,s.p+(b.id==='pp'?1:-1)));save();portions();if(b.disabled)$(b.id==='pp'?'#pm':'#pp').focus()}
+  else if(b.id==='rp')cur?open(cur-1):dlg.close();else if(b.id==='rx'){if(cur<REC.length-1)open(cur+1);else{from=null;dlg.close();goTo('fuentes')}}
+  else if(b.id==='cl'){s.i=[];s.s=[];save();const y=dlg.scrollTop;draw();dlg.scrollTop=y;$('#cl').focus({preventScroll:true})}
+  else if(b.id==='cp'){const r=REC[cur],t=`${r.n} (${$('#po').textContent})\n`+r.i.map(x=>'- '+ing(x,s.p).replace(/<\/?b>/g,'')).join('\n');
+    const ok=m=>{b.textContent=m;setTimeout(()=>b.isConnected&&(b.textContent='Copiar ingredientes'),1800)};
+    try{navigator.clipboard.writeText(t).then(()=>ok('Copiado'),()=>ok('No se pudo copiar'))}catch(e){ok('No se pudo copiar')}}});
+dlg.addEventListener('close',()=>{cur=null;from?.focus({preventScroll:true});from=null;bar()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)open(REC.findIndex(r=>r.id===b.dataset.r),b)});
+
+/* ───── Fuentes ───── */
+$('#refs').innerHTML=[
+ ['Ruddick-Collins LC et al. Timing of daily calorie loading affects appetite and hunger responses. Cell Metabolism, 2022. Ensayo cruzado, 30 personas con sobrepeso u obesidad.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9605877/'],
+ ['Leidy HJ et al. Beneficial effects of a higher-protein breakfast. American Journal of Clinical Nutrition, 2013. Ensayo cruzado, 20 adolescentes.','https://pmc.ncbi.nlm.nih.gov/articles/PMC3718776/'],
+ ['Sievert K et al. Effect of breakfast on weight and energy intake. BMJ, 2019. Metaanálisis de 13 ensayos, de calidad baja según sus autores.','https://www.bmj.com/content/364/bmj.l42'],
+ ['Harvard T.H. Chan School of Public Health. El Plato para Comer Saludable.','https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/'],
+ ['Jakubowicz D et al. High caloric intake at breakfast vs. dinner. Obesity, 2013. 74 mujeres completaron 12 semanas.','https://pubmed.ncbi.nlm.nih.gov/23512957/'],
+ ['FoodSafety.gov. Temperaturas mínimas seguras. Recomienda cocinar la clara y la yema hasta que estén firmes.','https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures']
+].map((r,i)=>`<li id="f${i+1}"><span>${i+1}</span><span>${r[0]} <a href="${r[1]}">Abrir fuente<span class="vh"> ${i+1}</span></a></span></li>`).join('');
+
+/* ───── Barra de lectura: 11 páginas, de la 7 a la 10 son recetas ───── */
+const TOT=11,PG=$$('[data-p]').map(e=>({n:+e.dataset.p,e}));let now=1;
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:RM?'auto':'smooth'})}
+function bar(){const n=cur===null?now:REC[cur].p;$('#bt').textContent=`Página ${n} de ${TOT}`;$('#bar').classList.toggle('on',n>1);$('#bp').disabled=n<=1;$('#bn').disabled=n>=TOT}
+function turn(d){const n=now+d,r=REC.findIndex(x=>x.p===n);if(d<0&&now===11)return goTo('platos');if(r>=0)return open(r,$('#bn'));const p=PG.find(x=>x.n===n);if(p)goTo(p.e.id)}
+$('#bp').onclick=()=>turn(-1);$('#bn').onclick=()=>turn(1);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){now=+e.target.dataset.p;bar()}}),{rootMargin:'-49% 0px -49% 0px'});PG.forEach(p=>io.observe(p.e));
+bar();onScroll();
+}
+</script>
+</body>
+</html>
